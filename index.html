@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Field — Gamified Pomodoro Focus App</title>
-  <meta name="description" content="Quiet Field is a cozy, painterly Pomodoro focus app where every focus session captures a quiet wildlife moment in the forest. Built by Timo Kim." />
-  <meta property="og:title" content="Quiet Field — Gamified Pomodoro Focus App" />
-  <meta property="og:description" content="Finish a focus session, capture a quiet wildlife photo from a painterly forest. Built with Godot and AI-assisted workflows." />
+  <title>Quiet Field — 3D Forest Pomodoro Focus App</title>
+  <meta name="description" content="Quiet Field is a cozy 3D woodland Pomodoro focus app where every focus session captures a quiet wildlife photo. Built with Godot and AI-assisted workflows by Timo Kim." />
+  <meta property="og:title" content="Quiet Field — 3D Forest Pomodoro Focus App" />
+  <meta property="og:description" content="Finish a focus session, capture a quiet wildlife photo from a cozy 3D forest. Built with Godot and AI-assisted workflows." />
+  <meta property="og:image" content="https://timockim.github.io/images/camp_day.jpg" />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="images/app_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -47,7 +49,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -57,14 +59,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 24px 0;
+      padding: 22px 0;
       border-bottom: 1px solid rgba(243, 238, 225, 0.08);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
       font-family: "Fraunces", Georgia, serif;
@@ -73,18 +75,19 @@
       letter-spacing: -0.01em;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(232, 169, 90, 0.7);
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(243, 238, 225, 0.18);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
 
     .nav-links a {
@@ -101,8 +104,19 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 48px;
+      padding: 64px 0 44px;
       text-align: center;
+    }
+
+    .hero-app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      display: block;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(243, 238, 225, 0.18);
     }
 
     .badge {
@@ -116,7 +130,7 @@
       color: var(--accent);
       font-size: 13px;
       font-weight: 500;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .badge-pulse {
@@ -138,13 +152,13 @@
       font-weight: 600;
       line-height: 1.12;
       letter-spacing: -0.025em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       color: var(--text);
     }
 
     .hero-sub {
-      max-width: 620px;
-      margin: 0 auto 32px;
+      max-width: 630px;
+      margin: 0 auto 30px;
       font-size: 17px;
       color: var(--muted);
     }
@@ -191,28 +205,35 @@
       border-color: var(--muted);
     }
 
-    /* Interactive Light Gauge Preview */
+    /* Live In-Game Day / Night Scene Card */
     .preview-card {
       margin: 24px 0 64px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
     }
 
     .scene-wrap {
       position: relative;
-      height: 300px;
+      aspect-ratio: 16 / 8.2;
+      min-height: 240px;
       overflow: hidden;
-      background: #17241d;
-      transition: background 0.6s ease;
+      background: #0f1612;
     }
 
-    .scene-svg {
+    .scene-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
+      object-fit: cover;
+      transition: opacity 0.55s ease;
+    }
+
+    .scene-img.hidden {
+      opacity: 0;
     }
 
     .scene-overlay {
@@ -229,21 +250,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 12px;
-      color: rgba(243, 238, 225, 0.85);
+      color: rgba(243, 238, 225, 0.92);
       letter-spacing: 0.04em;
     }
 
     .vf-pill {
-      background: rgba(15, 22, 18, 0.6);
+      background: rgba(15, 22, 18, 0.68);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(243, 238, 225, 0.14);
-      padding: 5px 11px;
+      border: 1px solid rgba(243, 238, 225, 0.16);
+      padding: 6px 12px;
       border-radius: 999px;
+      font-weight: 500;
     }
 
     .preview-controls {
-      padding: 22px 26px;
+      padding: 20px 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -265,38 +289,37 @@
       color: var(--muted);
     }
 
-    .duration-pills {
+    .mode-pills {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .dur-btn {
+    .mode-btn {
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 9px 16px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .dur-btn.active {
+    .mode-btn.active {
       background: var(--accent-soft);
       color: var(--accent);
       border-color: var(--accent);
     }
 
-    .dur-btn:hover:not(.active) {
+    .mode-btn:hover:not(.active) {
       color: var(--text);
       border-color: var(--muted);
     }
 
     /* Sections */
     section {
-      padding: 36px 0;
+      padding: 40px 0;
     }
 
     .section-label {
@@ -316,6 +339,70 @@
       margin-bottom: 24px;
     }
 
+    /* App Screenshots Gallery */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .shots-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 169, 90, 0.5);
+    }
+
+    .shot-img-wrap {
+      cursor: zoom-in;
+      overflow: hidden;
+      background: #101813;
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-card:hover .shot-img-wrap img {
+      transform: scale(1.02);
+    }
+
+    .shot-caption {
+      padding: 18px 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .shot-caption h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .shot-caption p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Concept Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -422,6 +509,32 @@
       font-weight: 500;
     }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 15, 12, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(243, 238, 225, 0.16);
+    }
+
     /* Footer */
     footer {
       margin-top: 56px;
@@ -450,10 +563,11 @@
   <div class="container">
     <nav>
       <a class="brand" href="#">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <img class="brand-icon" src="images/app_icon.png" alt="Quiet Field app icon" />
         Quiet Field
       </a>
       <div class="nav-links">
+        <a href="#screenshots">Screenshots</a>
         <a href="#concept">Concept</a>
         <a href="#builder">Builder</a>
         <a href="https://github.com/timockim" target="_blank" rel="noopener">GitHub</a>
@@ -461,72 +575,36 @@
     </nav>
 
     <header class="hero">
+      <img class="hero-app-icon" src="images/app_icon.png" alt="Quiet Field icon" />
       <div class="badge">
         <span class="badge-pulse" aria-hidden="true"></span>
-        In Active Development · Indie Focus App
+        In Active Development · 3D Indie Focus App
       </div>
       <h1>Focus quietly.<br />Capture the forest.</h1>
       <p class="hero-sub">
-        <strong>Quiet Field</strong> is a gamified Pomodoro focus app set in a painterly woodland.
-        Every completed focus session takes one calm wildlife photograph — rewarding deep focus
-        with warm light, ambient forest soundscapes, and small discoveries.
+        <strong>Quiet Field</strong> is a cozy 3D woodland Pomodoro focus app.
+        Every focus session leaves a quiet field camera in the woods — gathering animals around
+        your camp and rewarding deep focus with wildlife photos and calm reflection reports.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#preview">Try Light Gauge Preview</a>
+        <a class="btn btn-primary" href="#screenshots">View App Screenshots</a>
         <a class="btn btn-ghost" href="https://github.com/timockim" target="_blank" rel="noopener">GitHub · @timockim</a>
       </div>
     </header>
 
-    <!-- Interactive Light Gauge Concept Preview (Public-safe SVG demo) -->
-    <div id="preview" class="preview-card">
+    <!-- Live In-Game Day / Night Camp Scene -->
+    <div id="live-scene" class="preview-card">
       <div class="scene-wrap">
-        <svg class="scene-svg" viewBox="0 0 960 300" preserveAspectRatio="xMidYMid slice" aria-label="Stylized forest light preview">
-          <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop id="skyTop" offset="0%" stop-color="#1b2c27" />
-              <stop id="skyBottom" offset="100%" stop-color="#314c3b" />
-            </linearGradient>
-            <radialGradient id="sunGlow" cx="68%" cy="34%" r="48%">
-              <stop id="glowCenter" offset="0%" stop-color="#f5c678" stop-opacity="0.55" />
-              <stop offset="100%" stop-color="#f5c678" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          <rect width="960" height="300" fill="url(#skyGrad)" />
-          <rect width="960" height="300" fill="url(#sunGlow)" />
-
-          <!-- Distant hills -->
-          <path d="M0 210 Q180 145 360 195 T760 175 T960 200 L960 300 L0 300 Z" fill="#1b2a21" opacity="0.85" />
-          <!-- Mid forest silhouettes -->
-          <path d="M0 240 Q220 185 450 225 T960 215 L960 300 L0 300 Z" fill="#142119" />
-          <!-- Stylized pine silhouettes -->
-          <g fill="#0f1a13">
-            <polygon points="110,250 135,155 160,250" />
-            <polygon points="155,255 178,175 201,255" />
-            <polygon points="730,250 760,140 790,250" />
-            <polygon points="790,255 815,165 840,255" />
-            <polygon points="845,260 868,185 891,260" />
-          </g>
-          <!-- Soft sunbeam -->
-          <polygon id="sunBeam" points="580,0 740,0 560,300 370,300" fill="#f5c678" opacity="0.1" />
-          <!-- Foreground meadow -->
-          <path d="M0 262 Q300 240 600 265 T960 255 L960 300 L0 300 Z" fill="#0d1610" />
-          <!-- Subtle glowing fireflies / light motes -->
-          <g id="motes" fill="#f7d38c">
-            <circle cx="465" cy="198" r="2.4" opacity="0.7" />
-            <circle cx="515" cy="176" r="1.8" opacity="0.55" />
-            <circle cx="590" cy="212" r="2.6" opacity="0.8" />
-            <circle cx="395" cy="222" r="1.7" opacity="0.5" />
-          </g>
-        </svg>
+        <img id="imgDay" class="scene-img" src="images/camp_day.jpg" alt="Quiet Field 3D camp scene in daytime" />
+        <img id="imgNight" class="scene-img hidden" src="images/camp_night.jpg" alt="Quiet Field 3D camp scene at night with lantern and deer" />
 
         <div class="scene-overlay">
           <div class="viewfinder-top">
-            <span class="vf-pill">FIELD CAMERA · LIVE PREVIEW</span>
-            <span id="lightReadout" class="vf-pill">LIGHT GAUGE: 65% · WARM MORNING</span>
+            <span class="vf-pill">IN-GAME 3D SCENE · GODOT ENGINE</span>
+            <span id="timeBadge" class="vf-pill">DAYLIGHT · FOREST CLEARING</span>
           </div>
           <div class="viewfinder-bottom">
-            <span id="sessionNote" class="vf-pill">25 min focus · Soft clearing light</span>
+            <span id="sceneCaption" class="vf-pill">Unattended trail camera &amp; camp in real time</span>
             <span class="vf-pill">NO STREAK PENALTY</span>
           </div>
         </div>
@@ -534,17 +612,52 @@
 
       <div class="preview-controls">
         <div class="control-meta">
-          <h2>Light Gauge Concept</h2>
-          <p>Longer uninterrupted focus gently warms the forest light before the shutter captures your photo.</p>
+          <h2>Day &amp; Night Forest Atmosphere</h2>
+          <p>Toggle between real in-game daytime and lantern-lit nighttime camp renders.</p>
         </div>
-        <div class="duration-pills" role="group" aria-label="Select focus duration">
-          <button class="dur-btn" data-mode="15">15 min</button>
-          <button class="dur-btn active" data-mode="25">25 min</button>
-          <button class="dur-btn" data-mode="45">45 min</button>
-          <button class="dur-btn" data-mode="60">60 min</button>
+        <div class="mode-pills" role="group" aria-label="Toggle day and night scene">
+          <button class="mode-btn active" data-time="day">☀️ Day Camp</button>
+          <button class="mode-btn" data-time="night">🌙 Night Camp</button>
         </div>
       </div>
     </div>
+
+    <!-- App Screenshots -->
+    <section id="screenshots">
+      <div class="section-label">Product Preview</div>
+      <h2 class="section-title">Real app screenshots</h2>
+      <div class="shots-grid">
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-full="images/shot_01_animals.png">
+            <img src="images/shot_01_animals.png" alt="Quiet Field 3D focus timer with woodland animals gathering around camp" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <h3>1. Focus &amp; Wildlife Gathering</h3>
+            <p>Stay focused in a live 3D forest camp as woodland animals quietly visit and your trail camera captures daytime &amp; IR night photos.</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-full="images/shot_02_together.png">
+            <img src="images/shot_02_together.png" alt="Quiet Field co-focus mode around a nighttime campfire" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <h3>2. Quiet Co-Focus Camp</h3>
+            <p>On days when focusing alone feels hard, share a calm campfire session together — no chat noise, just shared presence.</p>
+          </div>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-full="images/shot_03_report.png">
+            <img src="images/shot_03_report.png" alt="Quiet Field analytics and printable PDF monthly focus report" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <h3>3. Focus Insights &amp; PDF Report</h3>
+            <p>Review weekly and monthly patterns with clean visual charts and exportable PDF reflection sheets to plan what comes next.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <!-- Core Concept -->
     <section id="concept">
@@ -555,8 +668,8 @@
           <div class="card-icon" aria-hidden="true">📷</div>
           <h3>One Session, One Photo</h3>
           <p>
-            Instead of noisy leaderboards or micromanagement, each focus session leaves an
-            unattended trail camera in the woods and rewards you with a single painterly wildlife frame.
+            No noisy leaderboards or micromanagement. Each focus session leaves an unattended
+            trail camera in the woods and rewards you with a calm wildlife frame.
           </p>
         </article>
 
@@ -564,8 +677,8 @@
           <div class="card-icon" aria-hidden="true">🌿</div>
           <h3>Zero-Punishment Loop</h3>
           <p>
-            Stopping early never destroys photos you already earned or scares animals away.
-            Quiet Field is ad-free and designed to welcome you back gently whenever you return.
+            Stopping early never destroys earned photos or scares animals away.
+            Quiet Field is ad-free and built to welcome you back gently whenever you return.
           </p>
         </article>
 
@@ -574,7 +687,7 @@
           <h3>Field Notes &amp; Forest ASMR</h3>
           <p>
             Pair your timer with layered woodland soundscapes, track quiet observations in your
-            field journal, and build a personal archive of small forest discoveries over time.
+            field journal, and grow a personal archive of small forest discoveries.
           </p>
         </article>
       </div>
@@ -588,19 +701,19 @@
         <div>
           <p>
             Hi, I’m <strong>Timo Kim</strong> — a designer turned indie builder creating
-            <strong>Quiet Field</strong> using Godot and AI-assisted coding, art-direction,
-            and prototyping pipelines.
+            <strong>Quiet Field</strong> using Godot, Blender, and AI-assisted engineering
+            and art-direction workflows.
           </p>
           <p>
-            The application repository is kept private while in pre-release development.
-            This public showcase highlights the product concept, interaction design, and technical stack.
+            The application source repository is kept private during pre-release development.
+            This public showcase presents the product, real in-game captures, and technical stack.
           </p>
           <div class="tags">
-            <span class="tag">Godot Engine</span>
+            <span class="tag">Godot Engine (3D)</span>
             <span class="tag">Mobile (iOS / Android)</span>
             <span class="tag">AI-Assisted Engineering</span>
-            <span class="tag">Interactive Soundscapes</span>
-            <span class="tag">Zero-Ad Indie Product</span>
+            <span class="tag">Ambient Soundscapes</span>
+            <span class="tag">PDF Report Engine</span>
           </div>
         </div>
 
@@ -619,7 +732,7 @@
           </li>
           <li>
             <span>Category</span>
-            <strong>Focus · Cozy Game</strong>
+            <strong>Focus · Cozy 3D Game</strong>
           </li>
         </ul>
       </div>
@@ -633,62 +746,48 @@
     </footer>
   </div>
 
+  <!-- Lightbox for full-size screenshots -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size screenshot preview">
+    <img id="lightboxImg" src="" alt="Expanded screenshot" />
+  </div>
+
   <script>
-    const modes = {
-      15: {
-        skyTop: "#172524",
-        skyBottom: "#263c35",
-        glow: 0.25,
-        beam: 0.04,
-        readout: "LIGHT GAUGE: 35% · QUIET MIST",
-        note: "15 min focus · Early forest mist"
-      },
-      25: {
-        skyTop: "#1b2c27",
-        skyBottom: "#314c3b",
-        glow: 0.55,
-        beam: 0.10,
-        readout: "LIGHT GAUGE: 65% · WARM MORNING",
-        note: "25 min focus · Soft clearing light"
-      },
-      45: {
-        skyTop: "#243129",
-        skyBottom: "#4c5a3e",
-        glow: 0.78,
-        beam: 0.16,
-        readout: "LIGHT GAUGE: 85% · SUNLIT CANOPY",
-        note: "45 min focus · Rich golden rays"
-      },
-      60: {
-        skyTop: "#2c2f27",
-        skyBottom: "#66553a",
-        glow: 0.95,
-        beam: 0.22,
-        readout: "LIGHT GAUGE: 100% · GOLDEN HOUR",
-        note: "60 min focus · Peak atmospheric glow"
-      }
-    };
+    // Day / Night camp switcher
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const imgDay = document.getElementById("imgDay");
+    const imgNight = document.getElementById("imgNight");
+    const timeBadge = document.getElementById("timeBadge");
+    const sceneCaption = document.getElementById("sceneCaption");
 
-    const buttons = document.querySelectorAll(".dur-btn");
-    const skyTop = document.getElementById("skyTop");
-    const skyBottom = document.getElementById("skyBottom");
-    const glowCenter = document.getElementById("glowCenter");
-    const sunBeam = document.getElementById("sunBeam");
-    const lightReadout = document.getElementById("lightReadout");
-    const sessionNote = document.getElementById("sessionNote");
-
-    buttons.forEach((btn) => {
+    modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
+        modeButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const cfg = modes[btn.dataset.mode];
-        skyTop.setAttribute("stop-color", cfg.skyTop);
-        skyBottom.setAttribute("stop-color", cfg.skyBottom);
-        glowCenter.setAttribute("stop-opacity", cfg.glow);
-        sunBeam.setAttribute("opacity", cfg.beam);
-        lightReadout.textContent = cfg.readout;
-        sessionNote.textContent = cfg.note;
+        const isNight = btn.dataset.time === "night";
+        imgNight.classList.toggle("hidden", !isNight);
+        timeBadge.textContent = isNight
+          ? "NIGHTFALL · LANTERN & WILDLIFE"
+          : "DAYLIGHT · FOREST CLEARING";
+        sceneCaption.textContent = isNight
+          ? "Warm tent lantern & nocturnal visitors after dusk"
+          : "Unattended trail camera & camp in real time";
       });
+    });
+
+    // Screenshot lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll(".shot-img-wrap").forEach((wrap) => {
+      wrap.addEventListener("click", () => {
+        lightboxImg.src = wrap.dataset.full;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
     });
   </script>
 </body>
