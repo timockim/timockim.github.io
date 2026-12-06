@@ -88,6 +88,8 @@
       display: flex;
       align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .nav-links a {
@@ -663,6 +665,7 @@
         <a href="#screenshots">Screenshots</a>
         <a href="#progress">Progress</a>
         <a href="#concept">Concept</a>
+        <a href="#projects">Projects</a>
         <a href="#builder">Builder</a>
         <a href="https://github.com/timockim" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -824,6 +827,28 @@
       </div>
     </section>
 
+    <!-- Past projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-label">Selected Work</div>
+      <h2 id="projects-title" class="section-title">Previous projects</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="section-label">Market intelligence · Web</div>
+          <h3>Corpito</h3>
+          <p>A personalized company news service bringing together news, stock prices and market sentiment in one place.</p>
+          <div class="tags" style="margin-top:18px"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
+          <p style="margin-top:16px;font-size:12px">Project screenshot currently unavailable.</p>
+        </article>
+        <article class="card">
+          <div class="section-label">Personal finance · Dashboard</div>
+          <h3>StockPosition</h3>
+          <p>A personal dashboard for reviewing holdings, watchlist notes and accumulated market news.</p>
+          <div class="tags" style="margin-top:18px"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div>
+          <p style="margin-top:16px;font-size:12px">Project screenshot currently unavailable.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- Builder & Workflow -->
     <section id="builder">
       <div class="section-label">About the Builder</div>
@@ -923,3 +948,4 @@
   </script>
 </body>
 </html>
+
