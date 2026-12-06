@@ -402,6 +402,99 @@
       line-height: 1.55;
     }
 
+    /* Progress / Roadmap */
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .progress-meta strong {
+      color: var(--accent);
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      background: rgba(243, 238, 225, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-fill {
+      width: 72%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--accent) 100%);
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .milestone {
+      background: rgba(15, 22, 18, 0.45);
+      border: 1px solid rgba(243, 238, 225, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .ms-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .ms-done {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .ms-wip {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ms-next {
+      background: rgba(243, 238, 225, 0.08);
+      color: var(--muted);
+    }
+
+    .milestone h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .milestone p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     /* Concept Cards */
     .grid-3 {
       display: grid;
@@ -568,6 +661,7 @@
       </a>
       <div class="nav-links">
         <a href="#screenshots">Screenshots</a>
+        <a href="#progress">Progress</a>
         <a href="#concept">Concept</a>
         <a href="#builder">Builder</a>
         <a href="https://github.com/timockim" target="_blank" rel="noopener">GitHub</a>
@@ -578,7 +672,7 @@
       <img class="hero-app-icon" src="images/app_icon.png" alt="Quiet Field icon" />
       <div class="badge">
         <span class="badge-pulse" aria-hidden="true"></span>
-        In Active Development · 3D Indie Focus App
+        In Active Development · Target Launch Jan 2027
       </div>
       <h1>Focus quietly.<br />Capture the forest.</h1>
       <p class="hero-sub">
@@ -659,6 +753,43 @@
       </div>
     </section>
 
+    <!-- Development Progress & Launch Roadmap -->
+    <section id="progress">
+      <div class="section-label">Development Progress</div>
+      <h2 class="section-title">Roadmap toward January 2027 launch</h2>
+      <div class="progress-box">
+        <div class="progress-header">
+          <div class="progress-meta">Overall Pre-Release Progress · <strong>Target Launch: January 2027 (iOS &amp; Android)</strong></div>
+          <div class="progress-meta"><strong>~72%</strong> Complete</div>
+        </div>
+        <div class="progress-bar-track" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Overall development progress">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div class="milestone-grid">
+          <div class="milestone">
+            <span class="ms-pill ms-done">Completed</span>
+            <h3>3D Camp &amp; Focus Loop</h3>
+            <p>Godot 3D woodland scene, day/night atmosphere, Pomodoro timer, and trail-camera capture flow.</p>
+          </div>
+          <div class="milestone">
+            <span class="ms-pill ms-done">Completed</span>
+            <h3>Analytics &amp; PDF Reports</h3>
+            <p>Weekly/monthly focus tracking, visual breakdowns, and printable PDF reflection sheets.</p>
+          </div>
+          <div class="milestone">
+            <span class="ms-pill ms-wip">In Progress</span>
+            <h3>Wildlife &amp; Co-Focus Polish</h3>
+            <p>Expanding 3D animal roster, IR night captures, ambient forest soundscapes, and campfire co-focus.</p>
+          </div>
+          <div class="milestone">
+            <span class="ms-pill ms-next">Target · Jan 2027</span>
+            <h3>Beta &amp; Public Launch</h3>
+            <p>Mobile optimization, TestFlight / Closed Beta feedback, and public release on iOS &amp; Android.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Core Concept -->
     <section id="concept">
       <div class="section-label">Design Philosophy</div>
@@ -723,8 +854,8 @@
             <strong>Timo Kim</strong>
           </li>
           <li>
-            <span>Project Stage</span>
-            <strong>Private Active Dev</strong>
+            <span>Target Launch</span>
+            <strong>January 2027</strong>
           </li>
           <li>
             <span>Source Code</span>
