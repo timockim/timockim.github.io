@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiet Field — Gamified Pomodoro Focus App</title>
+  <meta name="description" content="Quiet Field is a cozy, painterly Pomodoro focus app where every focus session captures a quiet wildlife moment in the forest. Built by Timo Kim." />
+  <meta property="og:title" content="Quiet Field — Gamified Pomodoro Focus App" />
+  <meta property="og:description" content="Finish a focus session, capture a quiet wildlife photo from a painterly forest. Built with Godot and AI-assisted workflows." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141d17;
+      --bg-deep: #0f1612;
+      --surface: #1c2820;
+      --surface-2: #243329;
+      --border: #314437;
+      --text: #f3eee1;
+      --muted: #a6b4a8;
+      --accent: #e8a95a;
+      --accent-soft: rgba(232, 169, 90, 0.14);
+      --green: #7ec487;
+      --green-soft: rgba(126, 196, 135, 0.14);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e2d23 0%, var(--bg) 52%, var(--bg-deep) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(243, 238, 225, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(232, 169, 90, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(232, 169, 90, 0.3);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .badge-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #162019;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #f0b66b;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      border-color: var(--muted);
+    }
+
+    /* Interactive Light Gauge Preview */
+    .preview-card {
+      margin: 24px 0 64px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .scene-wrap {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      background: #17241d;
+      transition: background 0.6s ease;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scene-overlay {
+      position: absolute;
+      inset: 16px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .viewfinder-top,
+    .viewfinder-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(243, 238, 225, 0.85);
+      letter-spacing: 0.04em;
+    }
+
+    .vf-pill {
+      background: rgba(15, 22, 18, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 238, 225, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .preview-controls {
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .control-meta h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .control-meta p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .duration-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dur-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dur-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .dur-btn:hover:not(.active) {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Builder / Tech Stack */
+    .builder-box {
+      background: linear-gradient(135deg, rgba(36, 51, 41, 0.75) 0%, rgba(28, 40, 32, 0.9) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .builder-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    .builder-box p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(243, 238, 225, 0.06);
+      border: 1px solid rgba(243, 238, 225, 0.12);
+      color: var(--text);
+    }
+
+    .status-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 22, 18, 0.45);
+      border: 1px solid rgba(243, 238, 225, 0.08);
+      font-size: 13px;
+    }
+
+    .status-list span {
+      color: var(--muted);
+    }
+
+    .status-list strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding: 28px 0 44px;
+      border-top: 1px solid rgba(243, 238, 225, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Quiet Field
+      </a>
+      <div class="nav-links">
+        <a href="#concept">Concept</a>
+        <a href="#builder">Builder</a>
+        <a href="https://github.com/timockim" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">
+        <span class="badge-pulse" aria-hidden="true"></span>
+        In Active Development · Indie Focus App
+      </div>
+      <h1>Focus quietly.<br />Capture the forest.</h1>
+      <p class="hero-sub">
+        <strong>Quiet Field</strong> is a gamified Pomodoro focus app set in a painterly woodland.
+        Every completed focus session takes one calm wildlife photograph — rewarding deep focus
+        with warm light, ambient forest soundscapes, and small discoveries.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#preview">Try Light Gauge Preview</a>
+        <a class="btn btn-ghost" href="https://github.com/timockim" target="_blank" rel="noopener">GitHub · @timockim</a>
+      </div>
+    </header>
+
+    <!-- Interactive Light Gauge Concept Preview (Public-safe SVG demo) -->
+    <div id="preview" class="preview-card">
+      <div class="scene-wrap">
+        <svg class="scene-svg" viewBox="0 0 960 300" preserveAspectRatio="xMidYMid slice" aria-label="Stylized forest light preview">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="skyTop" offset="0%" stop-color="#1b2c27" />
+              <stop id="skyBottom" offset="100%" stop-color="#314c3b" />
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="68%" cy="34%" r="48%">
+              <stop id="glowCenter" offset="0%" stop-color="#f5c678" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#f5c678" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <rect width="960" height="300" fill="url(#skyGrad)" />
+          <rect width="960" height="300" fill="url(#sunGlow)" />
+
+          <!-- Distant hills -->
+          <path d="M0 210 Q180 145 360 195 T760 175 T960 200 L960 300 L0 300 Z" fill="#1b2a21" opacity="0.85" />
+          <!-- Mid forest silhouettes -->
+          <path d="M0 240 Q220 185 450 225 T960 215 L960 300 L0 300 Z" fill="#142119" />
+          <!-- Stylized pine silhouettes -->
+          <g fill="#0f1a13">
+            <polygon points="110,250 135,155 160,250" />
+            <polygon points="155,255 178,175 201,255" />
+            <polygon points="730,250 760,140 790,250" />
+            <polygon points="790,255 815,165 840,255" />
+            <polygon points="845,260 868,185 891,260" />
+          </g>
+          <!-- Soft sunbeam -->
+          <polygon id="sunBeam" points="580,0 740,0 560,300 370,300" fill="#f5c678" opacity="0.1" />
+          <!-- Foreground meadow -->
+          <path d="M0 262 Q300 240 600 265 T960 255 L960 300 L0 300 Z" fill="#0d1610" />
+          <!-- Subtle glowing fireflies / light motes -->
+          <g id="motes" fill="#f7d38c">
+            <circle cx="465" cy="198" r="2.4" opacity="0.7" />
+            <circle cx="515" cy="176" r="1.8" opacity="0.55" />
+            <circle cx="590" cy="212" r="2.6" opacity="0.8" />
+            <circle cx="395" cy="222" r="1.7" opacity="0.5" />
+          </g>
+        </svg>
+
+        <div class="scene-overlay">
+          <div class="viewfinder-top">
+            <span class="vf-pill">FIELD CAMERA · LIVE PREVIEW</span>
+            <span id="lightReadout" class="vf-pill">LIGHT GAUGE: 65% · WARM MORNING</span>
+          </div>
+          <div class="viewfinder-bottom">
+            <span id="sessionNote" class="vf-pill">25 min focus · Soft clearing light</span>
+            <span class="vf-pill">NO STREAK PENALTY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-controls">
+        <div class="control-meta">
+          <h2>Light Gauge Concept</h2>
+          <p>Longer uninterrupted focus gently warms the forest light before the shutter captures your photo.</p>
+        </div>
+        <div class="duration-pills" role="group" aria-label="Select focus duration">
+          <button class="dur-btn" data-mode="15">15 min</button>
+          <button class="dur-btn active" data-mode="25">25 min</button>
+          <button class="dur-btn" data-mode="45">45 min</button>
+          <button class="dur-btn" data-mode="60">60 min</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Concept -->
+    <section id="concept">
+      <div class="section-label">Design Philosophy</div>
+      <h2 class="section-title">Calm mechanics, built for real focus</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📷</div>
+          <h3>One Session, One Photo</h3>
+          <p>
+            Instead of noisy leaderboards or micromanagement, each focus session leaves an
+            unattended trail camera in the woods and rewards you with a single painterly wildlife frame.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌿</div>
+          <h3>Zero-Punishment Loop</h3>
+          <p>
+            Stopping early never destroys photos you already earned or scares animals away.
+            Quiet Field is ad-free and designed to welcome you back gently whenever you return.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎧</div>
+          <h3>Field Notes &amp; Forest ASMR</h3>
+          <p>
+            Pair your timer with layered woodland soundscapes, track quiet observations in your
+            field journal, and build a personal archive of small forest discoveries over time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Builder & Workflow -->
+    <section id="builder">
+      <div class="section-label">About the Builder</div>
+      <h2 class="section-title">Designed &amp; built with AI-native workflows</h2>
+      <div class="builder-box">
+        <div>
+          <p>
+            Hi, I’m <strong>Timo Kim</strong> — a designer turned indie builder creating
+            <strong>Quiet Field</strong> using Godot and AI-assisted coding, art-direction,
+            and prototyping pipelines.
+          </p>
+          <p>
+            The application repository is kept private while in pre-release development.
+            This public showcase highlights the product concept, interaction design, and technical stack.
+          </p>
+          <div class="tags">
+            <span class="tag">Godot Engine</span>
+            <span class="tag">Mobile (iOS / Android)</span>
+            <span class="tag">AI-Assisted Engineering</span>
+            <span class="tag">Interactive Soundscapes</span>
+            <span class="tag">Zero-Ad Indie Product</span>
+          </div>
+        </div>
+
+        <ul class="status-list">
+          <li>
+            <span>Creator</span>
+            <strong>Timo Kim</strong>
+          </li>
+          <li>
+            <span>Project Stage</span>
+            <strong>Private Active Dev</strong>
+          </li>
+          <li>
+            <span>Source Code</span>
+            <strong>Private Repository</strong>
+          </li>
+          <li>
+            <span>Category</span>
+            <strong>Focus · Cozy Game</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Timo Kim · Quiet Field Public Showcase</div>
+      <div>
+        <a href="https://github.com/timockim" target="_blank" rel="noopener">github.com/timockim</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const modes = {
+      15: {
+        skyTop: "#172524",
+        skyBottom: "#263c35",
+        glow: 0.25,
+        beam: 0.04,
+        readout: "LIGHT GAUGE: 35% · QUIET MIST",
+        note: "15 min focus · Early forest mist"
+      },
+      25: {
+        skyTop: "#1b2c27",
+        skyBottom: "#314c3b",
+        glow: 0.55,
+        beam: 0.10,
+        readout: "LIGHT GAUGE: 65% · WARM MORNING",
+        note: "25 min focus · Soft clearing light"
+      },
+      45: {
+        skyTop: "#243129",
+        skyBottom: "#4c5a3e",
+        glow: 0.78,
+        beam: 0.16,
+        readout: "LIGHT GAUGE: 85% · SUNLIT CANOPY",
+        note: "45 min focus · Rich golden rays"
+      },
+      60: {
+        skyTop: "#2c2f27",
+        skyBottom: "#66553a",
+        glow: 0.95,
+        beam: 0.22,
+        readout: "LIGHT GAUGE: 100% · GOLDEN HOUR",
+        note: "60 min focus · Peak atmospheric glow"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".dur-btn");
+    const skyTop = document.getElementById("skyTop");
+    const skyBottom = document.getElementById("skyBottom");
+    const glowCenter = document.getElementById("glowCenter");
+    const sunBeam = document.getElementById("sunBeam");
+    const lightReadout = document.getElementById("lightReadout");
+    const sessionNote = document.getElementById("sessionNote");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cfg = modes[btn.dataset.mode];
+        skyTop.setAttribute("stop-color", cfg.skyTop);
+        skyBottom.setAttribute("stop-color", cfg.skyBottom);
+        glowCenter.setAttribute("stop-opacity", cfg.glow);
+        sunBeam.setAttribute("opacity", cfg.beam);
+        lightReadout.textContent = cfg.readout;
+        sessionNote.textContent = cfg.note;
+      });
+    });
+  </script>
+</body>
+</html>
